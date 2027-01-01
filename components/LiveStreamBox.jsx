@@ -71,7 +71,7 @@ export default function LiveStreamBox() {
         </span>
       </div>
 
-      {/* Streambridge embed */}
+      {/* Live stream embed */}
       <div className="p-4">
         <div className="embed-wrap">
           <iframe
