@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 
-const STREAM_EMBED = "https://mercury.streambridge.link:8042/telugu/metrotv/embed.html";
+const STREAM_EMBED = "https://www.zengatv.com/embed/?v=d6361881-b3e4-4006-a8f8-73e1a78b8bc1.html&t=live";
 
 const youtubeChannels = [
   {

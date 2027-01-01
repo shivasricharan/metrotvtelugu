@@ -15,7 +15,7 @@ const navLinks = [
   { href: "/contact",   label: "Contact"   },
 ];
 
-const LIVE_URL = "https://mercury.streambridge.link:8042/telugu/metrotv/embed.html";
+const LIVE_URL = "https://www.zengatv.com/embed/?v=d6361881-b3e4-4006-a8f8-73e1a78b8bc1.html&t=live";
 
 
 export default function Header() {
