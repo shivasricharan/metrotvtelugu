@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 
-const YOUTUBE_CHANNEL_ID = "UCVfnIT7ZU5dKG319O0ZPG2g";
-const STREAM_EMBED = `https://www.youtube-nocookie.com/embed/live_stream?channel=${YOUTUBE_CHANNEL_ID}&autoplay=1&rel=0&modestbranding=1`;
+const STREAM_EMBED = "https://www.zengatv.com/embed/?v=d6361881-b3e4-4006-a8f8-73e1a78b8bc1.html&t=live";
 
 const youtubeChannels = [
   {
