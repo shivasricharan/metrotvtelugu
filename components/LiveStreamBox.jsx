@@ -70,9 +70,9 @@ export default function LiveStreamBox() {
         </span>
       </div>
 
-      {/* Streambridge embed */}
+      {/* Live stream embed */}
       <div className="p-4">
-        <div className="embed-wrap">
+        <div className="embed-wrap" style={{ position: "relative" }}>
           <iframe
             src={STREAM_EMBED}
             title="Metro TV Telugu Live"
@@ -80,6 +80,21 @@ export default function LiveStreamBox() {
             scrolling="no"
             allowFullScreen
             allow="autoplay; encrypted-media; fullscreen"
+          />
+          {/* Restore the previous player-logo cover without blocking controls. */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              width: "78px",
+              height: "44px",
+              background: "#000",
+              zIndex: 2,
+              pointerEvents: "none",
+              borderTopLeftRadius: "inherit",
+            }}
           />
         </div>
       </div>
