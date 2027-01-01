@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 
-const STREAM_EMBED = "https://mercury.streambridge.link:8042/telugu/metrotv/embed.html";
+const YOUTUBE_CHANNEL_ID = "UCVfnIT7ZU5dKG319O0ZPG2g";
+const STREAM_EMBED = `https://www.youtube-nocookie.com/embed/live_stream?channel=${YOUTUBE_CHANNEL_ID}&autoplay=1&rel=0&modestbranding=1`;
 
 const youtubeChannels = [
   {
