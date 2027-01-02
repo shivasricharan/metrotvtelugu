@@ -15,7 +15,7 @@ const navLinks = [
   { href: "/contact",   label: "Contact"   },
 ];
 
-const LIVE_URL = "https://www.zengatv.com/embed/?v=d6361881-b3e4-4006-a8f8-73e1a78b8bc1.html&t=live";
+const LIVE_URL = "/live";
 
 
 export default function Header() {
@@ -51,10 +51,8 @@ export default function Header() {
                 {l.label}
               </Link>
             ))}
-            <a
+            <Link
               href={LIVE_URL}
-              target="_blank"
-              rel="noreferrer"
               className="inline-flex items-center gap-1.5 text-xs font-black text-white px-3 py-1.5 rounded-md ml-1 hover:opacity-90 transition-opacity"
               style={{ background: "var(--red)", letterSpacing: "0.06em" }}
             >
@@ -63,7 +61,7 @@ export default function Header() {
                 style={{ animation: "livepulse 1.4s infinite", flexShrink: 0 }}
               />
               Live TV
-            </a>
+            </Link>
             <div className="ml-2">
               <ThemeToggle />
             </div>
@@ -71,10 +69,8 @@ export default function Header() {
 
           {/* Mobile: live badge + hamburger */}
           <div className="flex md:hidden items-center gap-2">
-            <a
+            <Link
               href={LIVE_URL}
-              target="_blank"
-              rel="noreferrer"
               className="inline-flex items-center gap-1 text-xs font-black text-white px-2.5 py-1.5 rounded-md"
               style={{ background: "var(--red)" }}
             >
@@ -83,7 +79,7 @@ export default function Header() {
                 style={{ animation: "livepulse 1.4s infinite" }}
               />
               Live
-            </a>
+            </Link>
             <button
               onClick={() => setOpen(!open)}
               aria-label="Toggle menu"
