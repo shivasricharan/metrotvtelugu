@@ -1,8 +1,9 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 
-const STREAM_EMBED = "https://www.zengatv.com/embed/?v=d6361881-b3e4-4006-a8f8-73e1a78b8bc1.html&t=live";
+const HLS_URL = "https://ingest1.ottlive.co.in/metrotv/metrotv/index.m3u8";
 
 const youtubeChannels = [
   {
@@ -50,6 +51,52 @@ const socials = [
   },
 ];
 
+function LivePlayer() {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    // iOS / Safari support HLS natively — no hls.js needed
+    if (video.canPlayType("application/vnd.apple.mpegurl")) {
+      video.src = HLS_URL;
+      video.play().catch(() => {});
+      return;
+    }
+
+    let hls;
+    import("hls.js").then(({ default: Hls }) => {
+      if (!Hls.isSupported()) return;
+      hls = new Hls({ lowLatencyMode: true });
+      hls.loadSource(HLS_URL);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, () => {
+        video.play().catch(() => {});
+      });
+    });
+
+    return () => hls?.destroy();
+  }, []);
+
+  return (
+    <video
+      ref={videoRef}
+      autoPlay
+      muted
+      playsInline
+      controls
+      style={{
+        width: "100%",
+        aspectRatio: "16/9",
+        background: "#000",
+        borderRadius: "10px",
+        display: "block",
+      }}
+    />
+  );
+}
+
 export default function LiveStreamBox() {
   return (
     <div className="flex flex-col" style={{ background: "var(--bg-card)", height: "100%" }}>
@@ -70,18 +117,9 @@ export default function LiveStreamBox() {
         </span>
       </div>
 
-      {/* Live stream embed */}
+      {/* HLS live stream — Metro TV's own feed, no third-party branding */}
       <div className="p-4">
-        <div className="embed-wrap">
-          <iframe
-            src={STREAM_EMBED}
-            title="Metro TV Telugu Live"
-            frameBorder="0"
-            scrolling="no"
-            allowFullScreen
-            allow="autoplay; encrypted-media; fullscreen"
-          />
-        </div>
+        <LivePlayer />
       </div>
 
       {/* YouTube channels */}
