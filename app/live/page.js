@@ -1,4 +1,4 @@
-import LivePlayer from "./LivePlayer";
+import LivePlayerWrapper from "./LivePlayerWrapper";
 
 export const metadata = {
   title: "Live TV – Metro TV Telugu",
@@ -28,7 +28,7 @@ export default function LivePage() {
           </h1>
         </div>
 
-        <LivePlayer />
+        <LivePlayerWrapper />
       </div>
 
       <style>{`
